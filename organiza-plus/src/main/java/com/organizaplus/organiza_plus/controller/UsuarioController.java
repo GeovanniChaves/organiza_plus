@@ -1,0 +1,34 @@
+package com.organizaplus.organiza_plus.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.organizaplus.organiza_plus.dto.UsuarioResponseDTO;
+import com.organizaplus.organiza_plus.entity.Usuario;
+import com.organizaplus.organiza_plus.service.UsuarioService;
+
+@RestController
+@RequestMapping("/usuarios")
+public class UsuarioController {
+
+    private final UsuarioService usuarioService;
+
+    public UsuarioController(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
+    }
+    
+    @PostMapping
+    public UsuarioResponseDTO salvar(@RequestBody Usuario usuario) {
+        return usuarioService.salvar(usuario);
+    }
+    
+    @GetMapping
+    public List<UsuarioResponseDTO> listarTodos() {
+        return usuarioService.listarTodos();
+    }
+}
