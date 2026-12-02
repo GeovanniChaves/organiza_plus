@@ -1,5 +1,4 @@
 package com.organizaplus.organiza_plus.controller;
-
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.organizaplus.organiza_plus.dto.UsuarioRequestDTO;
 import com.organizaplus.organiza_plus.dto.UsuarioResponseDTO;
-import com.organizaplus.organiza_plus.entity.Usuario;
 import com.organizaplus.organiza_plus.service.UsuarioService;
 
 @RestController
@@ -23,8 +22,8 @@ public class UsuarioController {
     }
     
     @PostMapping
-    public UsuarioResponseDTO salvar(@RequestBody Usuario usuario) {
-        return usuarioService.salvar(usuario);
+    public UsuarioResponseDTO salvar(@RequestBody UsuarioRequestDTO dados) {
+        return usuarioService.salvar(dados);
     }
     
     @GetMapping
