@@ -361,7 +361,7 @@ export function LivroCaixaPage() {
               </Field>
             </div>
           ) : null}
-          <div className="flex justify-end gap-2 pt-2 sm:col-span-2">
+          <div className="modal-actions sticky bottom-0 z-10 flex justify-end gap-2 border-t border-line bg-surface pb-1 pt-3 sm:col-span-2">
             <Button variant="secondary" type="button" onClick={() => setModo(null)}>Cancelar</Button>
             <Button type="submit" loading={salvando} icon={<Plus className="h-4 w-4" />}>
               {modo === 'editar' ? 'Salvar alterações' : 'Cadastrar movimentação'}

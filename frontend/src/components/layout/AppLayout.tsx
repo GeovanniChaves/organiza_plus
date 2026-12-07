@@ -172,7 +172,7 @@ export function AppLayout() {
         </nav>
       </aside>
 
-      <div className={`transition-all duration-200 ${recolhido ? 'lg:pl-20' : 'lg:pl-72'}`}>
+      <div className={`min-w-0 transition-all duration-200 ${recolhido ? 'lg:pl-20' : 'lg:pl-72'}`}>
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 py-3 backdrop-blur sm:px-6">
           <div className="flex items-center gap-3">
             <button
@@ -187,7 +187,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6 lg:px-8">
+        <main className="mx-auto min-w-0 max-w-7xl px-4 py-6 pb-6 sm:px-6 sm:pb-8 lg:px-8">
           <Outlet />
         </main>
       </div>

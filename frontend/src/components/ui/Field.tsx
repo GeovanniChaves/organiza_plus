@@ -9,7 +9,7 @@ type FieldProps = {
 
 export function Field({ label, error, hint, children }: FieldProps) {
   return (
-    <label className="block space-y-1.5">
+    <label className="block w-full min-w-0 space-y-1.5">
       <span className="text-sm font-medium text-ink">{label}</span>
       {children}
       {error ? <span className="text-xs text-rose-500">{error}</span> : null}
@@ -19,7 +19,7 @@ export function Field({ label, error, hint, children }: FieldProps) {
 }
 
 const controlClass =
-  'w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-4 focus:ring-[var(--ring)]'
+  'block w-full min-w-0 max-w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-4 focus:ring-[var(--ring)]'
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={controlClass} {...props} />

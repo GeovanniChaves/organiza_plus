@@ -119,10 +119,6 @@ export function CalculoJurosPage() {
             </p>
           ) : null}
 
-          <p className="mt-4 text-xs leading-5 text-muted">
-            Resultado obtido diretamente de <code>GET /juros/calcular</code>. O valor exibido
-            representa exclusivamente os juros calculados pela API.
-          </p>
         </section>
       </div>
     </div>

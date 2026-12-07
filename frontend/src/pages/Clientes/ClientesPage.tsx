@@ -279,7 +279,7 @@ export function ClientesPage() {
               placeholder="Informações adicionais sobre o cliente"
             />
           </Field>
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="modal-actions sticky bottom-0 z-10 flex justify-end gap-2 border-t border-line bg-surface pb-1 pt-3">
             <Button variant="secondary" type="button" onClick={() => setModo(null)}>
               Cancelar
             </Button>
