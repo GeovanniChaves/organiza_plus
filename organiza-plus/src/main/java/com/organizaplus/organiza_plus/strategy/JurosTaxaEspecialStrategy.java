@@ -8,9 +8,9 @@ import org.springframework.stereotype.Component;
 public class JurosTaxaEspecialStrategy implements CalculoJurosStrategy {
 
     @Override
-    public BigDecimal calcular(BigDecimal valor) {
+    public BigDecimal calcular(BigDecimal valor, BigDecimal taxaPercentual) {
 
-        BigDecimal taxa = new BigDecimal("0.05");
+        BigDecimal taxa = taxaPercentual.divide(new BigDecimal("100"));
 
         return valor.multiply(taxa);
     }

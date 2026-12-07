@@ -22,16 +22,17 @@ public class CalculoJurosService {
         this.jurosEspecial = jurosEspecial;
     }
 
-    public BigDecimal calcular(BigDecimal valor, String tipo) {
 
-        if (tipo.equalsIgnoreCase("SIMPLES")) {
-            return jurosSimples.calcular(valor);
-        }
+	public BigDecimal calcular(BigDecimal valor, BigDecimal taxaPercentual, String tipo) {
+	    if (tipo.equalsIgnoreCase("SIMPLES")) {
+	        return jurosSimples.calcular(valor, taxaPercentual);
+	    }
+	
+	    if (tipo.equalsIgnoreCase("ESPECIAL")) {
+	        return jurosEspecial.calcular(valor, taxaPercentual);
+	    }
+	
+	    throw new IllegalArgumentException("Estratégia inválida");
+	}
 
-        if (tipo.equalsIgnoreCase("ESPECIAL")) {
-            return jurosEspecial.calcular(valor);
-        }
-
-        throw new IllegalArgumentException("Estratégia inválida");
-    }
 }

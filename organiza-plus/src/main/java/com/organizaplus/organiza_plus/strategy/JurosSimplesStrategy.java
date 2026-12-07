@@ -6,11 +6,11 @@ import java.math.BigDecimal;
 @Component
 public class JurosSimplesStrategy implements CalculoJurosStrategy {
 
-    @Override
-    public BigDecimal calcular(BigDecimal valor) {
 
-        BigDecimal taxa = new BigDecimal("0.02");
+	@Override
+	public BigDecimal calcular(BigDecimal valor, BigDecimal taxaPercentual) {
+	    BigDecimal taxa = taxaPercentual.divide(new BigDecimal("100"));
+	    return valor.multiply(taxa);
+	}
 
-        return valor.multiply(taxa);
-    }
 }

@@ -20,8 +20,9 @@ public class CalculoJurosController {
     @GetMapping("/calcular")
     public BigDecimal calcular(
             @RequestParam BigDecimal valor,
+            @RequestParam BigDecimal taxaPercentual,
             @RequestParam String tipo) {
 
-        return calculoJurosService.calcular(valor, tipo);
+        return calculoJurosService.calcular(valor, taxaPercentual, tipo);
     }
 }
