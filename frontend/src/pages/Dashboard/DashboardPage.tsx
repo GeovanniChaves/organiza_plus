@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, NotebookPen, Users } from 'lucide-react'
+import { ArrowRight, FileText, Landmark, NotebookPen, TrendingDown, TrendingUp, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ErrorBanner } from '../../components/ui/ErrorBanner'
@@ -6,11 +6,16 @@ import { Spinner } from '../../components/ui/Spinner'
 import { useApiData } from '../../hooks/useApiData'
 import { dashboardService } from '../../services/dashboardService'
 import type { DashboardResumo } from '../../types/api'
+import { formatarMoeda } from '../../utils/format'
 
 const resumoVazio: DashboardResumo = {
   totalClientes: 0,
   totalServicos: 0,
   totalAnotacoes: 0,
+  saldoCaixa: 0,
+  entradasPagas: 0,
+  saidasPagas: 0,
+  pendenteReceber: 0,
 }
 
 export function DashboardPage() {
@@ -31,7 +36,7 @@ export function DashboardPage() {
           Organiza<span className="text-primary-strong">+</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Centralize o controle de clientes, serviços e anotações em um só lugar. Acompanhe os
+          Centralize o controle de clientes, serviços, anotações e movimentações financeiras em um só lugar. Acompanhe os
           indicadores reais do seu negócio com praticidade, organização e confiança.
         </p>
       </section>
@@ -66,6 +71,34 @@ export function DashboardPage() {
             to="/anotacoes"
             acao="Gerenciar anotações"
           />
+          <ResumoCard
+            titulo="Saldo em caixa"
+            valor={formatarMoeda(resumo.saldoCaixa)}
+            icone={<Landmark className="h-5 w-5" />}
+            to="/livro-caixa"
+            acao="Abrir Livro Caixa"
+          />
+          <ResumoCard
+            titulo="Entradas pagas"
+            valor={formatarMoeda(resumo.entradasPagas)}
+            icone={<TrendingUp className="h-5 w-5" />}
+            to="/livro-caixa"
+            acao="Ver entradas"
+          />
+          <ResumoCard
+            titulo="Saídas pagas"
+            valor={formatarMoeda(resumo.saidasPagas)}
+            icone={<TrendingDown className="h-5 w-5" />}
+            to="/livro-caixa"
+            acao="Ver saídas"
+          />
+          <ResumoCard
+            titulo="Pendente a receber"
+            valor={formatarMoeda(resumo.pendenteReceber)}
+            icone={<ArrowRight className="h-5 w-5" />}
+            to="/livro-caixa"
+            acao="Acompanhar pendências"
+          />
         </section>
       )}
     </div>
@@ -80,7 +113,7 @@ function ResumoCard({
   acao,
 }: {
   titulo: string
-  valor: number
+  valor: number | string
   icone: ReactNode
   to: string
   acao: string

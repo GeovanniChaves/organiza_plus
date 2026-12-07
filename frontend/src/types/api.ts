@@ -52,6 +52,10 @@ export type DashboardResumo = {
   totalClientes: number
   totalServicos: number
   totalAnotacoes: number
+  saldoCaixa: number
+  entradasPagas: number
+  saidasPagas: number
+  pendenteReceber: number
 }
 
 export type Usuario = {
@@ -65,6 +69,56 @@ export type UsuarioRequest = {
   email: string
   senha: string
 }
+
+export type TipoMovimento = 'ENTRADA' | 'SAIDA'
+
+export type MeioPagamento =
+  | 'PIX'
+  | 'DINHEIRO'
+  | 'CHEQUE'
+  | 'CARTAO_CREDITO'
+  | 'CARTAO_DEBITO'
+  | 'TRANSFERENCIA'
+  | 'BOLETO'
+  | 'OUTRO'
+
+export type MovimentoCaixa = {
+  id: number
+  tipo: TipoMovimento
+  descricao: string
+  valor: number
+  dataMovimentacao: string
+  meioPagamento: MeioPagamento
+  descricaoMeioPagamento: string | null
+  pago: boolean
+  dataPagamento: string | null
+  clienteId: number | null
+  servicoId: number | null
+}
+
+export type MovimentoCaixaRequest = {
+  tipo: TipoMovimento
+  descricao: string
+  valor: number
+  dataMovimentacao: string
+  meioPagamento: MeioPagamento
+  descricaoMeioPagamento: string | null
+  pago: boolean
+  dataPagamento: string | null
+  clienteId: number | null
+  servicoId: number | null
+}
+
+export const MEIOS_PAGAMENTO: Array<{ value: MeioPagamento; label: string }> = [
+  { value: 'PIX', label: 'Pix' },
+  { value: 'DINHEIRO', label: 'Dinheiro' },
+  { value: 'CHEQUE', label: 'Cheque' },
+  { value: 'CARTAO_CREDITO', label: 'Cartão de crédito' },
+  { value: 'CARTAO_DEBITO', label: 'Cartão de débito' },
+  { value: 'TRANSFERENCIA', label: 'Transferência' },
+  { value: 'BOLETO', label: 'Boleto' },
+  { value: 'OUTRO', label: 'Outro' },
+]
 
 export type LoginRequest = {
   email: string

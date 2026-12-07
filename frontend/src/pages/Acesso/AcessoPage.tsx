@@ -1,4 +1,4 @@
-import { ArrowLeft, LogIn, UserPlus } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
@@ -26,7 +26,9 @@ export function AcessoPage({ initialTab = 'login' }: { initialTab?: Tab }) {
   const [entrando, setEntrando] = useState(false)
 
   const [cadastroForm, setCadastroForm] = useState<UsuarioRequest>(cadastroVazio)
-  const [cadastroErros, setCadastroErros] = useState<Partial<UsuarioRequest>>({})
+  const [confirmarSenha, setConfirmarSenha] = useState('')
+  const [mostrarSenhas, setMostrarSenhas] = useState(false)
+  const [cadastroErros, setCadastroErros] = useState<Partial<UsuarioRequest & { confirmarSenha: string }>>({})
   const [cadastrando, setCadastrando] = useState(false)
 
   const destino =
@@ -65,7 +67,7 @@ export function AcessoPage({ initialTab = 'login' }: { initialTab?: Tab }) {
   }
 
   function validarCadastro(): boolean {
-    const proximos: Partial<UsuarioRequest> = {}
+    const proximos: Partial<UsuarioRequest & { confirmarSenha: string }> = {}
     if (!cadastroForm.nome.trim()) proximos.nome = 'Informe o seu nome.'
     if (!cadastroForm.email.trim()) proximos.email = 'Informe o e-mail.'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cadastroForm.email.trim())) {
@@ -74,6 +76,10 @@ export function AcessoPage({ initialTab = 'login' }: { initialTab?: Tab }) {
     if (!cadastroForm.senha.trim()) proximos.senha = 'Informe uma senha.'
     else if (cadastroForm.senha.length < 6) {
       proximos.senha = 'Use pelo menos 6 caracteres.'
+    }
+    if (!confirmarSenha) proximos.confirmarSenha = 'Confirme a senha.'
+    else if (confirmarSenha !== cadastroForm.senha) {
+      proximos.confirmarSenha = 'As senhas não coincidem.'
     }
     setCadastroErros(proximos)
     return Object.keys(proximos).length === 0
@@ -217,13 +223,38 @@ export function AcessoPage({ initialTab = 'login' }: { initialTab?: Tab }) {
                 />
               </Field>
               <Field label="Senha *" error={cadastroErros.senha} hint="Mínimo de 6 caracteres">
-                <Input
-                  type="password"
-                  autoComplete="new-password"
-                  value={cadastroForm.senha}
-                  onChange={(e) => setCadastroForm({ ...cadastroForm, senha: e.target.value })}
-                  placeholder="Crie uma senha"
-                />
+                <div className="relative">
+                  <Input
+                    type={mostrarSenhas ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={cadastroForm.senha}
+                    onChange={(e) => setCadastroForm({ ...cadastroForm, senha: e.target.value })}
+                    placeholder="Crie uma senha"
+                    className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 pr-11 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-4 focus:ring-[var(--ring)]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setMostrarSenhas((mostrar) => !mostrar)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted transition hover:bg-bg hover:text-ink"
+                    aria-label={mostrarSenhas ? 'Ocultar senhas' : 'Mostrar senhas'}
+                    title={mostrarSenhas ? 'Ocultar senhas' : 'Mostrar senhas'}
+                  >
+                    {mostrarSenhas ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </Field>
+
+              <Field label="Confirmar senha *" error={cadastroErros.confirmarSenha}>
+                <div className="relative">
+                  <Input
+                    type={mostrarSenhas ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={confirmarSenha}
+                    onChange={(e) => setConfirmarSenha(e.target.value)}
+                    placeholder="Repita a senha"
+                    className="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 pr-11 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-4 focus:ring-[var(--ring)]"
+                  />
+                </div>
               </Field>
 
               <Button

@@ -5,6 +5,7 @@ import {
   FileText,
   Home,
   LayoutDashboard,
+  Landmark,
   LogOut,
   Menu,
   NotebookPen,
@@ -20,6 +21,7 @@ const mainLinks = [
   { to: '/clientes', label: 'Clientes', icon: Users },
   { to: '/servicos', label: 'Serviços', icon: FileText },
   { to: '/anotacoes', label: 'Anotações', icon: NotebookPen },
+  { to: '/livro-caixa', label: 'Livro Caixa', icon: Landmark },
   { to: '/juros', label: 'Cálculo de Juros', icon: Calculator },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
 ]
@@ -29,6 +31,7 @@ const titulos: Record<string, string> = {
   '/clientes': 'Clientes',
   '/servicos': 'Serviços',
   '/anotacoes': 'Anotações',
+  '/livro-caixa': 'Livro Caixa',
   '/juros': 'Cálculo de Juros',
 }
 

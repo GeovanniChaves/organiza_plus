@@ -20,7 +20,7 @@ public class DashboardController {
     }
 
     @GetMapping("/resumo")
-    public Map<String, Long> obterResumo() {
+    public Map<String, Object> obterResumo() {
         return dashboardFacade.obterResumo();
     }
 }

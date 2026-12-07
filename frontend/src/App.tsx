@@ -7,6 +7,7 @@ import { ToastProvider } from './contexts/ToastContext'
 import { useAuth } from './hooks/useAuth'
 import { AcessoPage } from './pages/Acesso/AcessoPage'
 import { AnotacoesPage } from './pages/Anotacoes/AnotacoesPage'
+import { LivroCaixaPage } from './pages/LivroCaixa/LivroCaixaPage'
 import { CalculoJurosPage } from './pages/CalculoJuros/CalculoJurosPage'
 import { ClientesPage } from './pages/Clientes/ClientesPage'
 import { DashboardPage } from './pages/Dashboard/DashboardPage'
@@ -49,6 +50,7 @@ export default function App() {
                 <Route path="clientes" element={<ClientesPage />} />
                 <Route path="servicos" element={<ServicosPage />} />
                 <Route path="anotacoes" element={<AnotacoesPage />} />
+                <Route path="livro-caixa" element={<LivroCaixaPage />} />
                 <Route path="juros" element={<CalculoJurosPage />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
