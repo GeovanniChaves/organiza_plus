@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4fafa;
+  --surface: #ffffff;
+  --primary: #69bdb4;
+  --primary-strong: #4eaaa1;
+  --accent: #8fcbd5;
+  --text: #263c42;
+  --muted: #71858a;
+  --border: #dfebe9;
+  --shadow: 0 10px 30px -18px rgba(38, 60, 66, 0.35);
+  --ring: rgba(105, 189, 180, 0.35);
+}
+
+.dark {
+  --bg: #101d25;
+  --surface: #192b35;
+  --primary: #79cfc2;
+  --primary-strong: #8fdcd0;
+  --accent: #86bfd0;
+  --text: #e5f1f0;
+  --muted: #a0b5b8;
+  --border: #2b424b;
+  --shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+  --ring: rgba(121, 207, 194, 0.35);
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.18s ease-out both;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
