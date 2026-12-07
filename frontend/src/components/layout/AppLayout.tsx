@@ -3,43 +3,46 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
+  Home,
   LayoutDashboard,
+  LogOut,
   Menu,
-  Moon,
   NotebookPen,
-  Sun,
   Users,
-  UsersRound,
   X,
 } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useTheme } from '../../hooks/useTheme'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth'
+import { ThemeToggleFloat } from '../ui/ThemeToggleFloat'
 
 const mainLinks = [
   { to: '/clientes', label: 'Clientes', icon: Users },
   { to: '/servicos', label: 'Serviços', icon: FileText },
   { to: '/anotacoes', label: 'Anotações', icon: NotebookPen },
   { to: '/juros', label: 'Cálculo de Juros', icon: Calculator },
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
 ]
 
-const adminLinks = [{ to: '/usuarios', label: 'Usuários', icon: UsersRound }]
-
 const titulos: Record<string, string> = {
-  '/': 'Dashboard',
+  '/dashboard': 'Dashboard',
   '/clientes': 'Clientes',
   '/servicos': 'Serviços',
   '/anotacoes': 'Anotações',
   '/juros': 'Cálculo de Juros',
-  '/usuarios': 'Usuários',
 }
 
 export function AppLayout() {
   const [abertoMobile, setAbertoMobile] = useState(false)
   const [recolhido, setRecolhido] = useState(false)
-  const { theme, toggleTheme } = useTheme()
   const location = useLocation()
+  const navigate = useNavigate()
+  const { usuario, logout } = useAuth()
+
+  function sair() {
+    logout()
+    navigate('/', { replace: true })
+  }
 
   const navLinkClass = (isActive: boolean) =>
     `flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition duration-200 ${
@@ -66,7 +69,7 @@ export function AppLayout() {
       >
         <div className={`mb-7 flex items-center ${recolhido ? 'lg:justify-center' : 'justify-between'} px-1.5`}>
           <NavLink
-            to="/"
+            to="/dashboard"
             onClick={() => setAbertoMobile(false)}
             className="flex items-center gap-3 overflow-hidden"
           >
@@ -99,7 +102,6 @@ export function AppLayout() {
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  end={link.to === '/'}
                   title={recolhido ? link.label : undefined}
                   onClick={() => setAbertoMobile(false)}
                   className={({ isActive }) => navLinkClass(isActive)}
@@ -111,34 +113,44 @@ export function AppLayout() {
             })}
           </div>
 
-          <div className="space-y-1 border-t border-line pt-4">
-            <p
-              className={`px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted/80 ${
-                recolhido ? 'lg:hidden' : ''
+          <div className="space-y-2 border-t border-line pt-4">
+            {usuario ? (
+              <div
+                className={`rounded-2xl border border-line bg-bg/70 px-3 py-2.5 ${
+                  recolhido ? 'lg:hidden' : ''
+                }`}
+              >
+                <p className="truncate text-xs font-semibold text-ink">{usuario.nome}</p>
+                <p className="truncate text-[11px] text-muted">{usuario.email}</p>
+              </div>
+            ) : null}
+
+            <NavLink
+              to="/"
+              title={recolhido ? 'Página inicial' : undefined}
+              onClick={() => setAbertoMobile(false)}
+              className={({ isActive }) => navLinkClass(isActive)}
+            >
+              <Home className="h-5 w-5 shrink-0" />
+              <span className={recolhido ? 'lg:hidden' : ''}>Página inicial</span>
+            </NavLink>
+
+            <button
+              type="button"
+              onClick={sair}
+              title={recolhido ? 'Sair da conta' : undefined}
+              className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-muted transition duration-200 hover:bg-rose-500/10 hover:text-rose-500 ${
+                recolhido ? 'lg:justify-center lg:px-2.5' : ''
               }`}
             >
-              Administração
-            </p>
-            {adminLinks.map((link) => {
-              const Icon = link.icon
-              return (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  title={recolhido ? link.label : undefined}
-                  onClick={() => setAbertoMobile(false)}
-                  className={({ isActive }) => navLinkClass(isActive)}
-                >
-                  <Icon className="h-5 w-5 shrink-0" />
-                  <span className={recolhido ? 'lg:hidden' : ''}>{link.label}</span>
-                </NavLink>
-              )
-            })}
+              <LogOut className="h-5 w-5 shrink-0" />
+              <span className={recolhido ? 'lg:hidden' : ''}>Sair</span>
+            </button>
 
             <button
               type="button"
               onClick={() => setRecolhido((atual) => !atual)}
-              className={`mt-2 hidden w-full items-center gap-3 rounded-2xl px-3 py-2 text-xs font-medium text-muted transition hover:bg-bg hover:text-ink lg:flex ${
+              className={`hidden w-full items-center gap-3 rounded-2xl px-3 py-2 text-xs font-medium text-muted transition hover:bg-bg hover:text-ink lg:flex ${
                 recolhido ? 'justify-center px-2.5' : ''
               }`}
               aria-label={recolhido ? 'Expandir menu lateral' : 'Recolher menu lateral'}
@@ -177,19 +189,7 @@ export function AppLayout() {
         </main>
       </div>
 
-      <button
-        type="button"
-        onClick={toggleTheme}
-        className="fixed bottom-5 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-[var(--shadow)] transition duration-200 hover:scale-105 hover:border-primary"
-        aria-label={theme === 'dark' ? 'Ativar tema Aqua Claro' : 'Ativar tema Dark Aqua'}
-        title={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-      >
-        {theme === 'dark' ? (
-          <Sun className="h-5 w-5 text-primary" />
-        ) : (
-          <Moon className="h-5 w-5 text-primary-strong" />
-        )}
-      </button>
+      <ThemeToggleFloat />
     </div>
   )
 }

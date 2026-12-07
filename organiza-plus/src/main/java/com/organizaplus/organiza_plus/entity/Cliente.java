@@ -3,7 +3,9 @@ package com.organizaplus.organiza_plus.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "clientes")
+@Table(
+        name = "clientes",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"usuario_id", "email"}))
 public class Cliente {
 
     @Id
@@ -14,10 +16,14 @@ public class Cliente {
 
     private String telefone;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String email;
 
     private String observacoes;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     public Cliente() {
     }
@@ -60,5 +66,13 @@ public class Cliente {
 
     public void setObservacoes(String observacoes) {
         this.observacoes = observacoes;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }

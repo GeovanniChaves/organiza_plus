@@ -67,6 +67,10 @@ export function getErrorMessage(error: unknown): string {
       if (amigavel) return amigavel
     }
 
+    if (status === 401) {
+      return 'Sessão inválida ou expirada. Faça login novamente.'
+    }
+
     if (status === 400 || status === 422) {
       return 'Dados inválidos. Revise os campos obrigatórios e tente novamente.'
     }

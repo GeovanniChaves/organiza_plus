@@ -1,13 +1,14 @@
-
 package com.organizaplus.organiza_plus.facade;
-
-import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
+import org.springframework.stereotype.Component;
+
+import com.organizaplus.organiza_plus.entity.Usuario;
+import com.organizaplus.organiza_plus.repository.AnotacaoRepository;
 import com.organizaplus.organiza_plus.repository.ClienteRepository;
 import com.organizaplus.organiza_plus.repository.ServicoRepository;
-import com.organizaplus.organiza_plus.repository.AnotacaoRepository;
+import com.organizaplus.organiza_plus.security.UsuarioAutenticadoService;
 
 @Component
 public class DashboardFacade {
@@ -15,31 +16,30 @@ public class DashboardFacade {
     private final ClienteRepository clienteRepository;
     private final ServicoRepository servicoRepository;
     private final AnotacaoRepository anotacaoRepository;
+    private final UsuarioAutenticadoService usuarioAutenticadoService;
 
     public DashboardFacade(
             ClienteRepository clienteRepository,
             ServicoRepository servicoRepository,
-            AnotacaoRepository anotacaoRepository) {
-
+            AnotacaoRepository anotacaoRepository,
+            UsuarioAutenticadoService usuarioAutenticadoService) {
         this.clienteRepository = clienteRepository;
         this.servicoRepository = servicoRepository;
         this.anotacaoRepository = anotacaoRepository;
+        this.usuarioAutenticadoService = usuarioAutenticadoService;
     }
-    
 
-public Map<String, Long> obterResumo() {
+    public Map<String, Long> obterResumo() {
+        Usuario usuario = usuarioAutenticadoService.obterUsuarioAtual();
+        Long usuarioId = usuario.getId();
 
-    long totalClientes = clienteRepository.count();
+        long totalClientes = clienteRepository.countByUsuarioId(usuarioId);
+        long totalServicos = servicoRepository.countByUsuarioId(usuarioId);
+        long totalAnotacoes = anotacaoRepository.countByUsuarioId(usuarioId);
 
-    long totalServicos = servicoRepository.count();
-
-    long totalAnotacoes = anotacaoRepository.count();
-
-    return Map.of(
-        "totalClientes", totalClientes,
-        "totalServicos", totalServicos,
-        "totalAnotacoes", totalAnotacoes
-    );
-}
-
+        return Map.of(
+                "totalClientes", totalClientes,
+                "totalServicos", totalServicos,
+                "totalAnotacoes", totalAnotacoes);
+    }
 }

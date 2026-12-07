@@ -66,6 +66,17 @@ export type UsuarioRequest = {
   senha: string
 }
 
+export type LoginRequest = {
+  email: string
+  senha: string
+}
+
+export type AuthResponse = {
+  token: string
+  tipo: string
+  usuario: Usuario
+}
+
 export const TIPOS_JUROS = ['SIMPLES', 'ESPECIAL'] as const
 export type TipoJuros = (typeof TIPOS_JUROS)[number]
 

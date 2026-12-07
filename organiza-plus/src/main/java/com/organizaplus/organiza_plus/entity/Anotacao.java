@@ -1,4 +1,3 @@
-
 package com.organizaplus.organiza_plus.entity;
 
 import java.time.LocalDateTime;
@@ -25,45 +24,54 @@ public class Anotacao {
     @JoinColumn(name = "servico_id")
     private Servico servico;
 
-    
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+
     public Anotacao() {
     }
-    
-	public Long getId() {
-		return id;
-	}
 
-	public String getTexto() {
-		return texto;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setTexto(String texto) {
-		this.texto = texto;
-	}
+    public String getTexto() {
+        return texto;
+    }
 
-	public LocalDateTime getDataCriacao() {
-		return dataCriacao;
-	}
+    public void setTexto(String texto) {
+        this.texto = texto;
+    }
 
-	public void setDataCriacao(LocalDateTime dataCriacao) {
-		this.dataCriacao = dataCriacao;
-	}
+    public LocalDateTime getDataCriacao() {
+        return dataCriacao;
+    }
 
-	public Cliente getCliente() {
-		return cliente;
-	}
+    public void setDataCriacao(LocalDateTime dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
 
-	public void setCliente(Cliente cliente) {
-		this.cliente = cliente;
-	}
+    public Cliente getCliente() {
+        return cliente;
+    }
 
-	public Servico getServico() {
-		return servico;
-	}
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
 
-	public void setServico(Servico servico) {
-		this.servico = servico;
-	}
-    
-    
+    public Servico getServico() {
+        return servico;
+    }
+
+    public void setServico(Servico servico) {
+        this.servico = servico;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
 }

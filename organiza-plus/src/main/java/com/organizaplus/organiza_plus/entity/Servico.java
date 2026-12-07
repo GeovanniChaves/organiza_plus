@@ -8,7 +8,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "servicos")
 public class Servico {
-	
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,74 +24,83 @@ public class Servico {
     private LocalDate dataCriacao;
 
     private LocalDate dataConclusao;
-    
-    
+
     @ManyToOne
-	@JoinColumn(name = "cliente_id", nullable = false)
-	private Cliente cliente;
-    
+    @JoinColumn(name = "cliente_id", nullable = false)
+    private Cliente cliente;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     public Servico() {
     }
 
-	public String getTitulo() {
-		return titulo;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setTitulo(String titulo) {
-		this.titulo = titulo;
-	}
+    public String getTitulo() {
+        return titulo;
+    }
 
-	public String getDescricao() {
-		return descricao;
-	}
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
 
-	public void setDescricao(String descricao) {
-		this.descricao = descricao;
-	}
+    public String getDescricao() {
+        return descricao;
+    }
 
-	public BigDecimal getValor() {
-		return valor;
-	}
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
 
-	public void setValor(BigDecimal valor) {
-		this.valor = valor;
-	}
+    public BigDecimal getValor() {
+        return valor;
+    }
 
-	public String getStatus() {
-		return status;
-	}
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
 
-	public void setStatus(String status) {
-		this.status = status;
-	}
+    public String getStatus() {
+        return status;
+    }
 
-	public LocalDate getDataCriacao() {
-		return dataCriacao;
-	}
+    public void setStatus(String status) {
+        this.status = status;
+    }
 
-	public void setDataCriacao(LocalDate dataCriacao) {
-		this.dataCriacao = dataCriacao;
-	}
+    public LocalDate getDataCriacao() {
+        return dataCriacao;
+    }
 
-	public LocalDate getDataConclusao() {
-		return dataConclusao;
-	}
+    public void setDataCriacao(LocalDate dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
 
-	public void setDataConclusao(LocalDate dataConclusao) {
-		this.dataConclusao = dataConclusao;
-	}
+    public LocalDate getDataConclusao() {
+        return dataConclusao;
+    }
 
-	public Long getId() {
-		return id;
-	}
-	
-	public Cliente getCliente() {
-	    return cliente;
-	}
+    public void setDataConclusao(LocalDate dataConclusao) {
+        this.dataConclusao = dataConclusao;
+    }
 
-	public void setCliente(Cliente cliente) {
-	    this.cliente = cliente;
-	}
+    public Cliente getCliente() {
+        return cliente;
+    }
 
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
 }
