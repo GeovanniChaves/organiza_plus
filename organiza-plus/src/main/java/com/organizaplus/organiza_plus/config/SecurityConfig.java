@@ -74,7 +74,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("https://organiza-plus-c2wlrfutu-key-s1.vercel.app"));
+        configuration.setAllowedOrigins(List.of(
+                "https://organiza-plus-c2wlrfutu-key-s1.vercel.app",
+                "https://organiza-plus-drab.vercel.app"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
         configuration.setExposedHeaders(List.of("Authorization"));
